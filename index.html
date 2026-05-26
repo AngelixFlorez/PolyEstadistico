@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolyEstadístico</title>
+  <link rel="icon" href="img/Logo.png">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Fullscreen Background -->
+  <div id="game-background"></div>
+
+  <!-- Background Image (Logo_web) -->
+  <div id="bg-logo-container">
+    <img src="img/Logo_web.png" alt="Logo" id="bg-logo">
+  </div>
+
+  <!-- Main Application Container -->
+  <div id="app">
+
+    <!-- Player 1 (Top Left) -->
+    <div class="player-panel top-left" data-player="1">
+      <div class="player-header">
+        <div class="player-avatar">1</div>
+        <input type="text" class="player-name-input" value="Jugador 1" id="p1-name">
+      </div>
+      <div class="money-display">
+        <div class="money-amount" id="p1-money">$ 1,850</div>
+      </div>
+      <div class="money-controls">
+        <button class="btn-money btn-sub" onclick="gameController.playerManager.manualUpdate(1, -1)">-</button>
+        <input type="number" class="money-input" id="p1-input" placeholder="Múltiplo de 50">
+        <button class="btn-money btn-add" onclick="gameController.playerManager.manualUpdate(1, 1)">+</button>
+      </div>
+      <div class="player-actions">
+        <button class="btn-action" onclick="gameController.cameraScanner.openScanner(1)">
+          <span class="icon">📷</span> Escanear
+        </button>
+        <button class="btn-action" onclick="gameController.debtTracker.openDebts(1)">
+          <span class="icon">📋</span> Deudas
+          <div class="debt-badge" id="p1-debt-badge">!</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Player 2 (Top Right) -->
+    <div class="player-panel top-right" data-player="2">
+      <div class="player-header">
+        <div class="player-avatar">2</div>
+        <input type="text" class="player-name-input" value="Jugador 2" id="p2-name">
+      </div>
+      <div class="money-display">
+        <div class="money-amount" id="p2-money">$ 1,850</div>
+      </div>
+      <div class="money-controls">
+        <button class="btn-money btn-sub" onclick="gameController.playerManager.manualUpdate(2, -1)">-</button>
+        <input type="number" class="money-input" id="p2-input" placeholder="Múltiplo de 50">
+        <button class="btn-money btn-add" onclick="gameController.playerManager.manualUpdate(2, 1)">+</button>
+      </div>
+      <div class="player-actions">
+        <button class="btn-action" onclick="gameController.cameraScanner.openScanner(2)">
+          <span class="icon">📷</span> Escanear
+        </button>
+        <button class="btn-action" onclick="gameController.debtTracker.openDebts(2)">
+          <span class="icon">📋</span> Deudas
+          <div class="debt-badge" id="p2-debt-badge">!</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Central Cards Area -->
+    <div class="cards-area">
+      <!-- Eventos (Verde) -->
+      <div class="card-stack" data-type="event" onclick="gameController.cardSystem.openCardsModal('event')">
+        <img src="img/Carta_de_Eventos.png" alt="Cartas de Eventos">
+        <div class="card-label">EVENTOS</div>
+      </div>
+      
+      <!-- Pérdidas (Roja) -->
+      <div class="card-stack" data-type="loss" onclick="gameController.cardSystem.openCardsModal('loss')">
+        <img src="img/Carta_de_Perdidas.png" alt="Cartas de Pérdidas">
+        <div class="card-label">PÉRDIDAS</div>
+      </div>
+      
+      <!-- Aleatorias (Azul) -->
+      <div class="card-stack" data-type="random" onclick="gameController.cardSystem.openCardsModal('random')">
+        <img src="img/Carta_Aleatoria.png" alt="Cartas Aleatorias">
+        <div class="card-label">ALEATORIAS</div>
+      </div>
+    </div>
+
+    <!-- Player 3 (Bottom Left) -->
+    <div class="player-panel bottom-left" data-player="3">
+      <div class="player-header">
+        <div class="player-avatar">3</div>
+        <input type="text" class="player-name-input" value="Jugador 3" id="p3-name">
+      </div>
+      <div class="money-display">
+        <div class="money-amount" id="p3-money">$ 1,850</div>
+      </div>
+      <div class="money-controls">
+        <button class="btn-money btn-sub" onclick="gameController.playerManager.manualUpdate(3, -1)">-</button>
+        <input type="number" class="money-input" id="p3-input" placeholder="Múltiplo de 50">
+        <button class="btn-money btn-add" onclick="gameController.playerManager.manualUpdate(3, 1)">+</button>
+      </div>
+      <div class="player-actions">
+        <button class="btn-action" onclick="gameController.cameraScanner.openScanner(3)">
+          <span class="icon">📷</span> Escanear
+        </button>
+        <button class="btn-action" onclick="gameController.debtTracker.openDebts(3)">
+          <span class="icon">📋</span> Deudas
+          <div class="debt-badge" id="p3-debt-badge">!</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Player 4 (Bottom Right) -->
+    <div class="player-panel bottom-right" data-player="4">
+      <div class="player-header">
+        <div class="player-avatar">4</div>
+        <input type="text" class="player-name-input" value="Jugador 4" id="p4-name">
+      </div>
+      <div class="money-display">
+        <div class="money-amount" id="p4-money">$ 1,850</div>
+      </div>
+      <div class="money-controls">
+        <button class="btn-money btn-sub" onclick="gameController.playerManager.manualUpdate(4, -1)">-</button>
+        <input type="number" class="money-input" id="p4-input" placeholder="Múltiplo de 50">
+        <button class="btn-money btn-add" onclick="gameController.playerManager.manualUpdate(4, 1)">+</button>
+      </div>
+      <div class="player-actions">
+        <button class="btn-action" onclick="gameController.cameraScanner.openScanner(4)">
+          <span class="icon">📷</span> Escanear
+        </button>
+        <button class="btn-action" onclick="gameController.debtTracker.openDebts(4)">
+          <span class="icon">📋</span> Deudas
+          <div class="debt-badge" id="p4-debt-badge">!</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Timer (bottom-right) — click to start/reset -->
+    <div id="game-timer" onclick="gameController.toggleTimer()">⏱ 00:00</div>
+
+    <!-- Bottom Bar (Finalize) -->
+    <div class="bottom-bar">
+      <button class="btn-finalize" onclick="gameController.endGame()">Finalizar Juego</button>
+    </div>
+
+  </div> <!-- /#app -->
+
+  <!-- ==========================================
+       MODALS 
+       ========================================== -->
+
+  <!-- Cards Modal -->
+  <div class="modal-overlay" id="modal-cards">
+    <div class="modal-content" style="width: 80vw; max-width: 1200px;">
+      <button class="modal-close" onclick="gameController.cardSystem.closeCardsModal()">×</button>
+      <h2 class="modal-title" id="cards-modal-title">Cartas</h2>
+      <div class="cards-search">
+        <input type="text" class="search-input" id="cards-search-input" placeholder="Buscar por código (ej: P3, E12, A5)..." oninput="gameController.cardSystem.filterCards()">
+      </div>
+      <div class="cards-grid" id="cards-grid-container">
+        <!-- Cards will be injected here via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Scanner Modal -->
+  <div class="camera-modal modal-overlay" id="modal-camera">
+    <div class="modal-content">
+      <button class="modal-close" onclick="gameController.cameraScanner.closeScanner()">×</button>
+      <h2 class="modal-title" id="camera-modal-title">Escanear Billete</h2>
+      
+      <div class="camera-feed" id="camera-feed-container">
+        <video id="camera-video" autoplay playsinline></video>
+        <div class="camera-overlay"></div>
+        <canvas id="camera-canvas"></canvas>
+      </div>
+
+      <div class="camera-actions" id="camera-initial-actions">
+        <button class="btn-capture" onclick="gameController.cameraScanner.captureAndDetect()">
+          📸 Capturar y Analizar
+        </button>
+      </div>
+
+      <div class="bill-result" id="bill-result-container">
+        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 8px;">Billete detectado:</p>
+        <img id="detected-bill-img" src="" alt="Billete detectado" style="display: none;">
+        <div class="bill-result-value" id="detected-bill-value">$ ---</div>
+        
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Si la detección falló, selecciona manualmente:</p>
+        <div class="bill-selector" id="manual-bill-selector">
+          <div class="bill-option" data-value="50" onclick="gameController.cameraScanner.selectManualBill(50)"><img src="img/50.png" alt="50"></div>
+          <div class="bill-option" data-value="100" onclick="gameController.cameraScanner.selectManualBill(100)"><img src="img/100.png" alt="100"></div>
+          <div class="bill-option" data-value="200" onclick="gameController.cameraScanner.selectManualBill(200)"><img src="img/200.png" alt="200"></div>
+          <div class="bill-option" data-value="500" onclick="gameController.cameraScanner.selectManualBill(500)"><img src="img/500.png" alt="500"></div>
+          <div class="bill-option" data-value="1000" onclick="gameController.cameraScanner.selectManualBill(1000)"><img src="img/1000.png" alt="1000"></div>
+        </div>
+
+        <div class="bill-actions">
+          <button class="btn-bill add" onclick="gameController.cameraScanner.applyBill(1)">+ Sumar a mi cuenta</button>
+          <button class="btn-bill sub" onclick="gameController.cameraScanner.applyBill(-1)">- Restar (Pagar)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Debts Modal -->
+  <div class="debt-modal modal-overlay" id="modal-debts">
+    <div class="modal-content">
+      <button class="modal-close" onclick="gameController.debtTracker.closeDebts()">×</button>
+      <h2 class="modal-title" id="debts-modal-title">Deudas</h2>
+      
+      <div class="debt-list" id="debt-list-container">
+        <!-- Debts injected via JS -->
+      </div>
+
+      <div class="debt-form">
+        <div class="debt-form-row">
+          <label>Monto $</label>
+          <input type="number" id="new-debt-amount" placeholder="0">
+        </div>
+        <div class="debt-form-row">
+          <label>Acreedor</label>
+          <select id="new-debt-creditor">
+            <option value="banco">Banco</option>
+            <option value="1">Jugador 1</option>
+            <option value="2">Jugador 2</option>
+            <option value="3">Jugador 3</option>
+            <option value="4">Jugador 4</option>
+          </select>
+        </div>
+        <button class="btn-add-debt" onclick="gameController.debtTracker.addDebt()">Registrar Deuda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner / End Game Modal -->
+  <div class="winner-modal modal-overlay" id="modal-winner">
+    <div class="modal-content">
+      <div class="winner-crown">👑</div>
+      <h2 class="winner-name" id="winner-name-display">Ganador</h2>
+      <div class="winner-amount" id="winner-amount-display">$ 0</div>
+      
+      <p style="color: var(--text-secondary); margin-top: 10px; font-size: 14px;">Ranking Final:</p>
+      <div class="ranking-list" id="ranking-list-container">
+        <!-- Ranking injected via JS -->
+      </div>
+      
+      <button class="btn-capture" style="margin-top: 20px;" onclick="location.reload()">Nuevo Juego</button>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script src="index.js"></script>
+</body>
+</html>
